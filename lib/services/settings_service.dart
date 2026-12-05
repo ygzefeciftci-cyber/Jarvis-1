@@ -307,6 +307,16 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  Locale get locale {
+    final raw = _prefs?.getString('ui_locale') ?? 'en';
+    return Locale(raw);
+  }
+
+  Future<void> setLocale(Locale value) async {
+    await _prefs?.setString('ui_locale', value.languageCode);
+    notifyListeners();
+  }
+
   bool get onboardingComplete =>
       _prefs?.getBool('onboarding_complete') ?? false;
   Future<void> setOnboardingComplete(bool value) async {
